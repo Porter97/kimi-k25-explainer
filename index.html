@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kimi K2.5: Visual Agentic Intelligence</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg: #0a0a0a;
+            --surface: #141414;
+            --border: rgba(255,255,255,0.08);
+            --text: #ededed;
+            --text-muted: #a1a1a1;
+            --text-dim: #666;
+            --accent: #8b5cf6;
+            --accent-dim: rgba(139, 92, 246, 0.15);
+            --success: #10b981;
+            --success-dim: rgba(16, 185, 129, 0.15);
+            --warning: #f59e0b;
+            --warning-dim: rgba(245, 158, 11, 0.15);
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.7;
+            font-size: 16px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 80px 24px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 80px;
+            padding-bottom: 60px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        h1 {
+            font-size: 42px;
+            font-weight: 600;
+            letter-spacing: -0.03em;
+            margin-bottom: 16px;
+        }
+
+        .subtitle {
+            font-size: 20px;
+            color: var(--text-muted);
+            margin-bottom: 32px;
+        }
+
+        .meta {
+            font-size: 14px;
+            color: var(--text-dim);
+        }
+
+        .meta a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+
+        .meta a:hover {
+            text-decoration: underline;
+        }
+
+        section {
+            margin-bottom: 80px;
+        }
+
+        h2 {
+            font-size: 28px;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        h2 .check {
+            flex-shrink: 0;
+        }
+
+        h3 {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 16px;
+            color: var(--text);
+        }
+
+        p {
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+
+        .video-container {
+            position: relative;
+            margin: 32px 0;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            background: var(--surface);
+        }
+
+        video {
+            width: 100%;
+            display: block;
+        }
+
+        .callout {
+            padding: 20px 24px;
+            border-radius: 8px;
+            margin: 24px 0;
+        }
+
+        .callout-insight {
+            background: var(--accent-dim);
+            border-left: 3px solid var(--accent);
+        }
+
+        .callout-success {
+            background: var(--success-dim);
+            border-left: 3px solid var(--success);
+        }
+
+        .callout-warning {
+            background: var(--warning-dim);
+            border-left: 3px solid var(--warning);
+        }
+
+        .callout-title {
+            font-weight: 600;
+            color: var(--text);
+            margin-bottom: 8px;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .callout p {
+            margin: 0;
+            color: var(--text-muted);
+        }
+
+        ul, ol {
+            color: var(--text-muted);
+            margin: 16px 0 24px 24px;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        code {
+            font-family: 'SF Mono', Monaco, 'Courier New', monospace;
+            background: var(--surface);
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 14px;
+            border: 1px solid var(--border);
+        }
+
+        pre {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 20px;
+            overflow-x: auto;
+            margin: 24px 0;
+        }
+
+        pre code {
+            background: none;
+            border: none;
+            padding: 0;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+            margin: 24px 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+        }
+
+        th, td {
+            padding: 12px 16px;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+
+        th {
+            color: var(--text);
+            font-weight: 600;
+            background: var(--surface);
+        }
+
+        td {
+            color: var(--text-muted);
+        }
+
+        details {
+            margin: 16px 0;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+        }
+
+        summary {
+            padding: 16px 20px;
+            cursor: pointer;
+            font-weight: 500;
+            color: var(--text);
+        }
+
+        summary:hover {
+            color: var(--accent);
+        }
+
+        details[open] summary {
+            border-bottom: 1px solid var(--border);
+        }
+
+        details > div {
+            padding: 20px;
+        }
+
+        details p:last-child {
+            margin-bottom: 0;
+        }
+
+        input[type="checkbox"] {
+            appearance: none;
+            width: 22px;
+            height: 22px;
+            border: 2px solid var(--border);
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            position: relative;
+        }
+
+        input[type="checkbox"]:hover {
+            border-color: var(--accent);
+        }
+
+        input[type="checkbox"]:checked {
+            background: var(--accent);
+            border-color: var(--accent);
+        }
+
+        input[type="checkbox"]:checked::after {
+            content: '';
+            position: absolute;
+            left: 6px;
+            top: 2px;
+            width: 6px;
+            height: 12px;
+            border: solid var(--bg);
+            border-width: 0 2px 2px 0;
+            transform: rotate(45deg);
+        }
+
+        .progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 3px;
+            background: var(--accent);
+            transition: width 0.3s ease;
+            z-index: 1000;
+        }
+
+        footer {
+            text-align: center;
+            padding: 40px 0;
+            border-top: 1px solid var(--border);
+            color: var(--text-dim);
+            font-size: 14px;
+        }
+
+        footer a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        .stat-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+            margin: 24px 0;
+        }
+
+        .stat-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--accent);
+            margin-bottom: 4px;
+        }
+
+        .stat-label {
+            font-size: 13px;
+            color: var(--text-dim);
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 40px 16px;
+            }
+            h1 {
+                font-size: 32px;
+            }
+            h2 {
+                font-size: 22px;
+            }
+            .stat-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="progress-bar" id="progress"></div>
+
+    <div class="container">
+        <header>
+            <h1>Kimi K2.5</h1>
+            <p class="subtitle">Visual Agentic Intelligence</p>
+            <p class="meta">
+                Based on <a href="https://www.kimi.com/blog/kimi-k2-5.html" target="_blank">Moonshot AI's Kimi K2.5 announcement</a>
+            </p>
+        </header>
+
+        <section id="intro">
+            <h2>
+                <input type="checkbox" class="check" data-section="intro">
+                Introduction
+            </h2>
+
+            <div class="video-container">
+                <video controls preload="metadata">
+                    <source src="videos/Scene01-Intro.mp4" type="video/mp4">
+                </video>
+            </div>
+
+            <h3>The Problem</h3>
+            <p>
+                Current AI models struggle with tasks that require both visual understanding and
+                multi-step autonomous execution. While language models have become powerful reasoners,
+                they often fail when tasks involve interpreting visual information, coordinating
+                complex workflows, or operating computer interfaces like humans do.
+            </p>
+
+            <div class="callout callout-insight">
+                <div class="callout-title">Key Insight</div>
+                <p>
+                    Kimi K2.5 is trained natively on 15 trillion mixed visual and text tokens,
+                    enabling it to "see" and reason about visual information as a first-class capability
+                    rather than an afterthought.
+                </p>
+            </div>
+
+            <h3>Three Core Capabilities</h3>
+            <ul>
+                <li><strong>Visual Coding</strong> — Generate code from video demonstrations, debug visual UIs, and build front-end applications</li>
+                <li><strong>Agent Swarm</strong> — Orchestrate up to 100 parallel sub-agents for complex multi-step tasks</li>
+                <li><strong>Office Productivity</strong> — Automate document, spreadsheet, and presentation workflows</li>
+            </ul>
+
+            <div class="stat-grid">
+                <div class="stat-card">
+                    <div class="stat-value">15T</div>
+                    <div class="stat-label">Training Tokens</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">96K</div>
+                    <div class="stat-label">Context Length</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">100</div>
+                    <div class="stat-label">Max Sub-agents</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">1,500</div>
+                    <div class="stat-label">Tool Calls</div>
+                </div>
+            </div>
+
+            <details>
+                <summary>Exercise: Why Native Multimodality?</summary>
+                <div>
+                    <p><strong>Question:</strong> What's the difference between training a model natively on visual + text data versus adding vision capabilities to an existing text model?</p>
+                    <p><strong>Answer:</strong> Native multimodal training allows the model to develop unified representations where visual and textual concepts are deeply integrated. Post-hoc vision additions typically bolt on a separate vision encoder and require additional alignment training, leading to weaker cross-modal reasoning. K2.5's native approach means it can reason about code, UI screenshots, and video frames in a unified way.</p>
+                </div>
+            </details>
+        </section>
+
+        <section id="visual-coding">
+            <h2>
+                <input type="checkbox" class="check" data-section="visual-coding">
+                Visual Coding
+            </h2>
+
+            <div class="video-container">
+                <video controls preload="metadata">
+                    <source src="videos/Scene02-VisualCoding.mp4" type="video/mp4">
+                </video>
+            </div>
+
+            <h3>Video-to-Code Generation</h3>
+            <p>
+                K2.5 can watch a screen recording of software behavior and generate the code to
+                replicate it. This goes beyond static screenshot understanding — the model tracks
+                state changes, user interactions, and temporal dependencies across video frames.
+            </p>
+
+            <div class="callout callout-success">
+                <div class="callout-title">Practical Application</div>
+                <p>
+                    Show K2.5 a video of a mobile app's checkout flow, and it can generate the
+                    corresponding React Native or Flutter code — including animations, state
+                    management, and API call patterns.
+                </p>
+            </div>
+
+            <h3>Capabilities</h3>
+            <div class="table-wrapper">
+                <table>
+                    <tr>
+                        <th>Capability</th>
+                        <th>Description</th>
+                    </tr>
+                    <tr>
+                        <td>Video-to-Code</td>
+                        <td>Watch screen recordings, generate matching implementation</td>
+                    </tr>
+                    <tr>
+                        <td>Visual Debugging</td>
+                        <td>Identify UI bugs from screenshots, suggest fixes</td>
+                    </tr>
+                    <tr>
+                        <td>Front-end Dev</td>
+                        <td>Build interfaces from mockups or references</td>
+                    </tr>
+                    <tr>
+                        <td>Code Understanding</td>
+                        <td>Explain codebases with visual diagrams</td>
+                    </tr>
+                </table>
+            </div>
+
+            <h3>Kimi Code Benchmark Results</h3>
+            <p>
+                On the Kimi Code Bench (a benchmark for visual coding tasks), K2.5 significantly
+                outperforms previous models:
+            </p>
+
+            <div class="stat-grid">
+                <div class="stat-card">
+                    <div class="stat-value">75.6</div>
+                    <div class="stat-label">Overall Score</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">82.3</div>
+                    <div class="stat-label">Video Understanding</div>
+                </div>
+            </div>
+
+            <details>
+                <summary>Exercise: Visual Coding Pipeline</summary>
+                <div>
+                    <p><strong>Question:</strong> What are the key steps the model must perform to go from a video input to working code?</p>
+                    <p><strong>Answer:</strong> The model must: (1) Extract keyframes and track state changes, (2) Identify UI components and their hierarchies, (3) Recognize interaction patterns (clicks, scrolls, inputs), (4) Map visual elements to code constructs, (5) Generate code that reproduces the observed behavior, (6) Handle edge cases and error states implied by the UI.</p>
+                </div>
+            </details>
+
+            <details>
+                <summary>Exercise: Visual Debugging Workflow</summary>
+                <div>
+                    <p><strong>Question:</strong> How would you use K2.5 to debug a CSS layout issue?</p>
+                    <p><strong>Answer:</strong> Screenshot the buggy layout, describe the expected behavior, and ask K2.5 to identify the issue. The model can analyze element positioning, flex/grid configurations, margin/padding problems, and z-index conflicts directly from the visual representation. It can then suggest specific CSS changes or provide corrected code.</p>
+                </div>
+            </details>
+        </section>
+
+        <section id="agent-swarm">
+            <h2>
+                <input type="checkbox" class="check" data-section="agent-swarm">
+                Agent Swarm
+            </h2>
+
+            <div class="video-container">
+                <video controls preload="metadata">
+                    <source src="videos/Scene03-AgentSwarm.mp4" type="video/mp4">
+                </video>
+            </div>
+
+            <h3>The Problem with Single Agents</h3>
+            <p>
+                Traditional AI agents execute tasks sequentially. For complex tasks requiring
+                multiple tools, web searches, file operations, and API calls, this creates
+                a bottleneck — total execution time equals the sum of all individual operations.
+            </p>
+
+            <div class="callout callout-insight">
+                <div class="callout-title">Key Insight</div>
+                <p>
+                    K2.5 can spawn and orchestrate up to 100 sub-agents that execute in parallel,
+                    reducing total runtime by up to 80% while maintaining task coherence through
+                    a learned orchestration strategy.
+                </p>
+            </div>
+
+            <h3>How Agent Swarm Works</h3>
+            <ol>
+                <li><strong>Decompose</strong> — Break the complex task into parallelizable subtasks</li>
+                <li><strong>Orchestrate</strong> — Assign subtasks to specialized sub-agents</li>
+                <li><strong>Execute</strong> — Run parallel workflows across agents</li>
+                <li><strong>Synthesize</strong> — Combine results into final output</li>
+            </ol>
+
+            <div class="stat-grid">
+                <div class="stat-card">
+                    <div class="stat-value">4.5x</div>
+                    <div class="stat-label">Faster Execution</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">80%</div>
+                    <div class="stat-label">Runtime Reduction</div>
+                </div>
+            </div>
+
+            <div class="callout callout-success">
+                <div class="callout-title">No Predefined Roles</div>
+                <p>
+                    Unlike traditional multi-agent systems, K2.5 learns to orchestrate dynamically —
+                    no hand-crafted workflows or predefined agent roles required. The orchestrator
+                    determines task decomposition and agent assignment on the fly.
+                </p>
+            </div>
+
+            <h3>Example: Research Report</h3>
+            <p>
+                When asked to write a comprehensive research report, K2.5 might:
+            </p>
+            <ul>
+                <li>Spawn Agent A1-A3 to search different academic databases in parallel</li>
+                <li>Spawn Agent A4-A6 to analyze competitor products simultaneously</li>
+                <li>Spawn Agent A7 to gather market data</li>
+                <li>Spawn Agent A8-A10 to draft different report sections concurrently</li>
+                <li>Orchestrate final synthesis once all agents complete</li>
+            </ul>
+
+            <details>
+                <summary>Exercise: Task Decomposition</summary>
+                <div>
+                    <p><strong>Question:</strong> Given the task "Plan a 2-week trip to Japan including flights, hotels, and daily itineraries," how might K2.5's agent swarm decompose this?</p>
+                    <p><strong>Answer:</strong> Parallel agents could handle: (1) Flight search across multiple booking sites, (2) Hotel availability in each city, (3) Restaurant recommendations per region, (4) Attraction research for each destination, (5) Transportation logistics (trains, buses), (6) Weather forecasting for travel dates, (7) Visa/documentation requirements, (8) Budget optimization. The orchestrator would manage dependencies (e.g., hotel dates depend on flight times) and synthesize into a coherent itinerary.</p>
+                </div>
+            </details>
+
+            <details>
+                <summary>Exercise: Parallelism Limits</summary>
+                <div>
+                    <p><strong>Question:</strong> What factors limit how much a task can be parallelized?</p>
+                    <p><strong>Answer:</strong> Key limiting factors include: (1) Data dependencies — some subtasks require outputs from others, (2) Resource contention — API rate limits, shared state, (3) Critical path — the longest chain of dependent operations determines minimum time, (4) Coordination overhead — orchestration has costs, (5) Task nature — some work is inherently sequential. The art of orchestration is maximizing parallelism while respecting these constraints.</p>
+                </div>
+            </details>
+        </section>
+
+        <section id="parl">
+            <h2>
+                <input type="checkbox" class="check" data-section="parl">
+                PARL: Parallel-Agent Reinforcement Learning
+            </h2>
+
+            <div class="video-container">
+                <video controls preload="metadata">
+                    <source src="videos/Scene04-PARL.mp4" type="video/mp4">
+                </video>
+            </div>
+
+            <h3>The Training Challenge</h3>
+            <p>
+                How do you train a model to orchestrate parallel agents effectively? Traditional
+                reinforcement learning optimizes for task completion, which doesn't account for
+                execution efficiency or parallelism quality.
+            </p>
+
+            <div class="callout callout-insight">
+                <div class="callout-title">Key Innovation</div>
+                <p>
+                    PARL (Parallel-Agent Reinforcement Learning) introduces a new reward signal:
+                    <strong>Critical Steps</strong> — measuring the longest sequential chain of
+                    operations rather than total operations. This teaches the model to maximize
+                    parallelism, not just correctness.
+                </p>
+            </div>
+
+            <h3>Critical Steps Metric</h3>
+            <pre><code># Critical Steps measures:
+# - Orchestration overhead
+# - Slowest subagent latency
+# NOT total steps (which ignores parallelism benefits)
+
+critical_steps = max(
+    agent.steps for agent in execution.agents
+) + orchestrator.overhead</code></pre>
+
+            <p>
+                By optimizing for critical path length rather than total work, PARL incentivizes
+                the orchestrator to find opportunities for parallel execution.
+            </p>
+
+            <h3>Staged Reward Shaping</h3>
+            <p>
+                PARL uses lambda annealing to balance learning objectives:
+            </p>
+
+            <div class="table-wrapper">
+                <table>
+                    <tr>
+                        <th>Training Phase</th>
+                        <th>Lambda (λ)</th>
+                        <th>Focus</th>
+                    </tr>
+                    <tr>
+                        <td>Early</td>
+                        <td>0.1</td>
+                        <td>Learn basic task completion</td>
+                    </tr>
+                    <tr>
+                        <td>Mid</td>
+                        <td>0.05</td>
+                        <td>Balance correctness and efficiency</td>
+                    </tr>
+                    <tr>
+                        <td>Late</td>
+                        <td>0.0</td>
+                        <td>Maximize parallelism and minimize critical path</td>
+                    </tr>
+                </table>
+            </div>
+
+            <div class="callout callout-success">
+                <div class="callout-title">Result</div>
+                <p>
+                    PARL produces orchestrators that naturally decompose tasks for parallel
+                    execution without explicit parallel programming. The model learns when to
+                    parallelize vs. when to sequence based on actual task structure.
+                </p>
+            </div>
+
+            <details>
+                <summary>Exercise: Reward Signal Design</summary>
+                <div>
+                    <p><strong>Question:</strong> Why is "total steps" a poor reward signal for training parallel orchestrators?</p>
+                    <p><strong>Answer:</strong> Total steps treats 10 sequential operations the same as 10 parallel operations — both count as 10 steps. But parallel execution completes faster in wall-clock time. By using critical path length instead, PARL rewards the model for finding parallelization opportunities. A task with 100 operations that can be done in 5 parallel batches has a critical path of ~20 steps, much better than 100 sequential steps.</p>
+                </div>
+            </details>
+
+            <details>
+                <summary>Exercise: Lambda Annealing Intuition</summary>
+                <div>
+                    <p><strong>Question:</strong> Why does PARL start with higher lambda (auxiliary reward weight) and anneal to zero?</p>
+                    <p><strong>Answer:</strong> Early in training, the model needs to learn basic task completion before it can optimize for efficiency. High lambda (0.1) provides auxiliary rewards that guide the model toward correct behavior. As training progresses, the model has learned correctness, so lambda is reduced to focus on the true objective: minimizing critical path. Annealing to 0.0 ensures the final model purely optimizes for parallel execution quality without training crutches.</p>
+                </div>
+            </details>
+        </section>
+
+        <section id="conclusion">
+            <h2>
+                <input type="checkbox" class="check" data-section="conclusion">
+                Results and Deployment
+            </h2>
+
+            <div class="video-container">
+                <video controls preload="metadata">
+                    <source src="videos/Scene05-Conclusion.mp4" type="video/mp4">
+                </video>
+            </div>
+
+            <h3>Benchmark Results</h3>
+            <div class="stat-grid">
+                <div class="stat-card">
+                    <div class="stat-value">+59.3%</div>
+                    <div class="stat-label">AI Office Benchmark</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">+24.3%</div>
+                    <div class="stat-label">General Agent</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">51.8</div>
+                    <div class="stat-label">HLE (Text + Tools)</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">39.8</div>
+                    <div class="stat-label">HLE (Image + Tools)</div>
+                </div>
+            </div>
+
+            <h3>Four Operating Modes</h3>
+            <div class="table-wrapper">
+                <table>
+                    <tr>
+                        <th>Mode</th>
+                        <th>Use Case</th>
+                        <th>Status</th>
+                    </tr>
+                    <tr>
+                        <td>K2.5 Instant</td>
+                        <td>Fast responses for simple queries</td>
+                        <td>Available</td>
+                    </tr>
+                    <tr>
+                        <td>K2.5 Thinking</td>
+                        <td>Extended reasoning for complex problems</td>
+                        <td>Available</td>
+                    </tr>
+                    <tr>
+                        <td>K2.5 Agent</td>
+                        <td>Single agent execution with tools</td>
+                        <td>Available</td>
+                    </tr>
+                    <tr>
+                        <td>K2.5 Agent Swarm</td>
+                        <td>Multi-agent parallel orchestration</td>
+                        <td>Beta</td>
+                    </tr>
+                </table>
+            </div>
+
+            <div class="callout callout-warning">
+                <div class="callout-title">Availability</div>
+                <p>
+                    K2.5 is available through Kimi.com, the Kimi mobile app, the API, and Kimi Code
+                    (VS Code extension). Agent Swarm mode is currently in beta with limited access.
+                </p>
+            </div>
+
+            <h3>Key Takeaways</h3>
+            <ul>
+                <li><strong>Native multimodality</strong> enables genuine visual reasoning, not bolted-on vision</li>
+                <li><strong>Agent Swarm</strong> provides 4.5x speedup through learned parallel orchestration</li>
+                <li><strong>PARL</strong> teaches models to optimize for parallelism, not just correctness</li>
+                <li><strong>Critical Steps</strong> metric aligns training with real-world execution efficiency</li>
+            </ul>
+
+            <details>
+                <summary>Exercise: Mode Selection</summary>
+                <div>
+                    <p><strong>Question:</strong> When would you choose K2.5 Agent Swarm over K2.5 Thinking?</p>
+                    <p><strong>Answer:</strong> Use Agent Swarm when: (1) The task involves multiple independent information sources (research, data gathering), (2) Execution time matters more than cost, (3) The task naturally decomposes into parallelizable subtasks, (4) You need comprehensive coverage (e.g., checking multiple databases). Use Thinking when: (1) The task requires deep sequential reasoning, (2) Each step depends on the previous one's output, (3) You want to trace the model's reasoning process, (4) The task is complex but not parallelizable.</p>
+                </div>
+            </details>
+        </section>
+
+        <footer>
+            <p>
+                Visual guide based on <a href="https://www.kimi.com/blog/kimi-k2-5.html" target="_blank">Kimi K2.5</a> by Moonshot AI.
+                <br>
+                Animations created with <a href="https://www.remotion.dev" target="_blank">Remotion</a>.
+            </p>
+        </footer>
+    </div>
+
+    <script>
+        // Progress tracking
+        const checkboxes = document.querySelectorAll('.check');
+        const progressBar = document.getElementById('progress');
+        const STORAGE_KEY = 'kimi-k25-progress';
+
+        function loadProgress() {
+            const saved = localStorage.getItem(STORAGE_KEY);
+            if (saved) {
+                const completed = JSON.parse(saved);
+                checkboxes.forEach(cb => {
+                    if (completed.includes(cb.dataset.section)) {
+                        cb.checked = true;
+                    }
+                });
+            }
+            updateProgress();
+        }
+
+        function saveProgress() {
+            const completed = Array.from(checkboxes)
+                .filter(cb => cb.checked)
+                .map(cb => cb.dataset.section);
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(completed));
+            updateProgress();
+        }
+
+        function updateProgress() {
+            const total = checkboxes.length;
+            const checked = Array.from(checkboxes).filter(cb => cb.checked).length;
+            const percent = (checked / total) * 100;
+            progressBar.style.width = percent + '%';
+        }
+
+        checkboxes.forEach(cb => {
+            cb.addEventListener('change', saveProgress);
+        });
+
+        loadProgress();
+    </script>
+</body>
+</html>
